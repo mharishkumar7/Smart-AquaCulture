@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart AquaCulture</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.35/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .hero-dashboard {
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            padding-top: 4rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-hero-value {
+            font-size: clamp(5rem, 12vw, 10rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.05em;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .metric-unit {
+            font-size: clamp(1.2rem, 2.5vw, 2rem);
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: normal;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: rgba(0, 102, 204, 0.1);
+            color: var(--accent-dark);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            width: max-content;
+        }
+
+        .dot-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-primary);
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1px;
+            background: var(--border-color); 
+            margin-bottom: 3rem;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .data-cell {
+            background: var(--bg-panel);
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s ease;
+        }
+
+        .data-cell:hover {
+            background: rgba(0, 102, 204, 0.02);
+        }
+
+        .cell-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.8rem;
+        }
+
+        .cell-value {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--accent-dark);
+        }
+
+        .chart-section {
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            margin-bottom: 3rem;
+        }
+
+        .chart-container {
+            height: 350px;
+            width: 100%;
+            position: relative;
+        }
+
+        .automation-section {
+            margin-bottom: 5rem;
+        }
+
+        .relay-card {
+            padding: 1.5rem;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            gap: 1rem;
+        }
+        
+        .relay-icon-wrapper {
+            background: rgba(0, 102, 204, 0.05);
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent-primary);
+        }
+
+        .relay-content {
+            flex-grow: 1;
+        }
+
+        .relay-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
+
+        .relay-desc {
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .advanced-toggle {
+            position: relative;
+            width: 56px;
+            height: 32px;
+            appearance: none;
+            background: #e2e8f0;
+            border-radius: 32px;
+            outline: none;
+            cursor: pointer;
+            transition: background 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            flex-shrink: 0;
+        }
+        
+        .advanced-toggle::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .advanced-toggle:checked {
+            background: var(--accent-primary);
+        }
+
+        .advanced-toggle:checked::after {
+            transform: translateX(24px);
+        }
+
+        .diagnostics-panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 31, 63, 0.03);
+        }
+        
+        .log-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .log-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .log-time {
+            font-weight: 700;
+            color: var(--accent-primary);
+            min-width: 80px;
+        }
+
+        .gsap-reveal { opacity: 0; transform: translateY(20px); }
+
+    </style>
+</head>
+<body>
+    <div class="glow-bg" style="top: -10%; left: -10%;"></div>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="ph-fill ph-waves" style="color: var(--accent-primary)"></i> Smart AquaCulture
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Telemetry</a></li>
+                <li><a href="workflow.html">Architecture</a></li>
+                <li><a href="about.html">Impact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container min-h-screen">
+        
+        <section class="hero-dashboard">
+            <div class="status-badge gsap-reveal">
+                <div class="dot-indicator" id="connPulse"></div>
+                <span id="connText">Establishing Feed...</span>
+            </div>
+            <h1 class="hero-text gsap-reveal" style="font-size: clamp(2.5rem, 4vw, 4rem); margin-bottom: 0.5rem;">Dissolved Oxygen</h1>
+            <div class="metric-hero-value gsap-reveal">
+                <span id="val-DO-main" class="text-gradient grad-navy-blue">--</span>
+                <span class="metric-unit">mg/L</span>
+            </div>
+        </section>
+
+        <!-- Secondary Metrics Grid -->
+        <section class="data-grid gsap-reveal">
+            <div class="data-cell">
+                <div class="cell-label">pH Level</div>
+                <div class="cell-value" id="val-pH">--</div>
+            </div>
+            <div class="data-cell">
+                <div class="cell-label">Temperature</div>
+                <div class="cell-value"><span id="val-temp">--</span><span class="metric-unit" style="font-size:1.5rem;">°C</span></div>
+            </div>
+            <div class="data-cell">
+                <div class="cell-label">Salinity</div>
+                <div class="cell-value"><span id="val-salinity">--</span><span class="metric-unit" style="font-size:1.5rem;">ppt</span></div>
+            </div>
+            <div class="data-cell">
+                <div class="cell-label">Turbidity</div>
+                <div class="cell-value"><span id="val-turbidity">--</span><span class="metric-unit" style="font-size:1.5rem;">ntu</span></div>
+            </div>
+        </section>
+
+        <!-- Cinematic Chart -->
+        <section class="chart-section gsap-reveal">
+            <h2 class="section-title text-gradient grad-navy-blue" style="font-size: 2.5rem;">Oxygen Saturation.</h2>
+            <div class="chart-container">
+                <canvas id="immersiveChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Detailed Diagnostics Logs -->
+        <section class="diagnostics-panel gsap-reveal">
+            <h2 class="section-title text-gradient grad-navy-blue" style="font-size: 2rem; margin-bottom: 1rem;">System Diagnostics.</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1rem;">Live event stream from the Node 1 ESP32 transmitter.</p>
+            
+            <div class="log-item">
+                <div class="log-time">Live</div>
+                <div>
+                    <strong style="color: var(--accent-dark);">Sensor Calibration OK</strong>
+                    <p style="color: var(--text-secondary); margin-top: 0.2rem; font-size: 0.95rem;">All probes operating within normal baseline variance limits. Internal latency measured at 42ms ping.</p>
+                </div>
+            </div>
+            <div class="log-item">
+                <div class="log-time">Live</div>
+                <div>
+                    <strong style="color: var(--accent-dark);">Cloud Sync Active</strong>
+                    <p style="color: var(--text-secondary); margin-top: 0.2rem; font-size: 0.95rem;">Secured SSL connection tunneling via native WebSockets array to browser client.</p>
+                </div>
+            </div>
+            <div class="log-item">
+                <div class="log-time">Recent</div>
+                <div>
+                    <strong style="color: var(--accent-alert);">Turbidity Anomaly Auto-Resolved</strong>
+                    <p style="color: var(--text-secondary); margin-top: 0.2rem; font-size: 0.95rem;">High solid particulate detected (65 NTU). System autonomously fired the filtration motor for 45 minutes to restabilize.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Relays -->
+        <section class="automation-section gsap-reveal">
+            <h2 class="section-title text-gradient grad-navy-blue" style="font-size: 2.5rem;">Autonomous Relays.</h2>
+            <div class="grid-2">
+                
+                <div class="relay-card">
+                    <div class="relay-icon-wrapper">
+                        <i class="ph-fill ph-fan" id="icon-aerator"></i>
+                    </div>
+                    <div class="relay-content">
+                        <div class="relay-title">Subsurface Aerator</div>
+                        <div class="relay-desc">Oxygen diffusers trigger < 5.0 mg/L</div>
+                    </div>
+                    <input type="checkbox" class="advanced-toggle" id="toggle-aerator" onchange="toggleRelay('aerator', this.checked)">
+                </div>
+
+                <div class="relay-card">
+                    <div class="relay-icon-wrapper">
+                        <i class="ph-fill ph-engine" id="icon-motor"></i>
+                    </div>
+                    <div class="relay-content">
+                        <div class="relay-title">Filtration Motor</div>
+                        <div class="relay-desc">Flushes pond rapidly upon parameter breaches</div>
+                    </div>
+                    <input type="checkbox" class="advanced-toggle" id="toggle-motor" onchange="toggleRelay('motor', this.checked)">
+                </div>
+
+                <div class="relay-card">
+                    <div class="relay-icon-wrapper">
+                        <i class="ph-fill ph-bowl-food" id="icon-feeder"></i>
+                    </div>
+                    <div class="relay-content">
+                        <div class="relay-title">Precision Feeder</div>
+                        <div class="relay-desc">Dispenses pellets using biomass scale calculation</div>
+                    </div>
+                    <input type="checkbox" class="advanced-toggle" id="toggle-feeder" onchange="toggleRelay('feeder', this.checked)">
+                </div>
+                
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+    <script src="dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.to('.gsap-reveal', {
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                stagger: 0.1,
+                ease: "power2.out",
+                delay: 0.1
+            });
+        });
+    </script>
+</body>
+</html>

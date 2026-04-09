@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart AquaCulture</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.35/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .workflow-hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .scroll-track {
+            position: relative;
+        }
+
+        .panel {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .panel-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: left;
+            opacity: 0; 
+            transform: translateY(50px);
+            background: var(--bg-panel);
+            padding: 4rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 31, 63, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .panel-number {
+            font-size: 1.2rem;
+            color: var(--accent-cyan);
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .panel-title {
+            font-size: clamp(3rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--accent-dark);
+            letter-spacing: -0.03em;
+        }
+
+        .panel-desc {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="glow-bg" style="top: 20%; left: 10%;"></div>
+    <div class="glow-bg" style="bottom: 10%; right: 10%;"></div>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="ph-fill ph-waves" style="color: var(--accent-primary)"></i> Smart AquaCulture
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Telemetry</a></li>
+                <li><a href="workflow.html" class="active">Architecture</a></li>
+                <li><a href="about.html">Impact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section class="workflow-hero">
+            <div class="container">
+                <h1 class="hero-text" style="color: var(--accent-dark); margin-bottom: 2rem;">A deep dive<br>into the architecture.</h1>
+                <p class="hero-subtext">Scroll to explore the 6-stage telemetry lifecycle.</p>
+            </div>
+        </section>
+
+        <div class="scroll-track" id="main-track">
+            
+            <section class="panel" id="panel-1">
+                <div class="panel-content pk-1">
+                    <div class="panel-number">Stage 01</div>
+                    <h2 class="panel-title">Precision Hardware Probes.</h2>
+                    <p class="panel-desc">We eliminate guessing by using industrial-grade, IP68 waterproof submersible sensors deployed at various depths to capture an accurate environment footprint.</p>
+                    <ul class="detail-list">
+                        <li><i class="ph-bold ph-check-circle"></i> Dissolved Oxygen sensors measure exactly how breathable the water is for aquatic life.</li>
+                        <li><i class="ph-bold ph-check-circle"></i> pH and ORP meters detect acidic or toxic spikes immediately.</li>
+                        <li><i class="ph-bold ph-check-circle"></i> Multi-layer placement ensures no "dead zones" are missed in large scale ponds.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="panel" id="panel-2">
+                <div class="panel-content pk-2">
+                    <div class="panel-number">Stage 02</div>
+                    <h2 class="panel-title">Continuous Edge Sampling.</h2>
+                    <p class="panel-desc">Lab results historically take days. Our system samples reality every few seconds at the absolute edge of the network.</p>
+                    <ul class="detail-list">
+                        <li><i class="ph-bold ph-clock"></i> Sensors run 24/7 without required manual intervention.</li>
+                        <li><i class="ph-bold ph-wave-sine"></i> Analog signals are instantly converted into digital JSON payloads via Arduino logic.</li>
+                        <li><i class="ph-bold ph-shield-check"></i> Built-in calibration offsets are applied locally to prevent false-alarms.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="panel" id="panel-3">
+                <div class="panel-content pk-3">
+                    <div class="panel-number">Stage 03</div>
+                    <h2 class="panel-title">Microcontroller Matrix.</h2>
+                    <p class="panel-desc">The brains behind the operation. The Arduino Uno feeds data arrays flawlessly into a high-speed ESP32 transmitter.</p>
+                    <ul class="detail-list">
+                        <li><i class="ph-bold ph-cpu"></i> Utilizing dual-core processing on the ESP32 to maintain Wi-Fi concurrently with data parsing.</li>
+                        <li><i class="ph-bold ph-wifi-high"></i> Streams arrays over isolated farm-wide networks effortlessly.</li>
+                        <li><i class="ph-bold ph-battery-charging"></i> Designed for extremely low power-draw, enabling solar-powered pontoon setups.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="panel" id="panel-4">
+                <div class="panel-content pk-4">
+                    <div class="panel-number">Stage 04</div>
+                    <h2 class="panel-title">Cloud & Node Database.</h2>
+                    <p class="panel-desc">Local data scales globally. Information is securely transported via WebSockets to our custom Node Server and logged into Firebase.</p>
+                    <ul class="detail-list">
+                        <li><i class="ph-bold ph-cloud-arrow-up"></i> Firebase Realtime Database stores structural data instantly with <100ms latency.</li>
+                        <li><i class="ph-bold ph-chart-line-up"></i> Historic archives allow predictive machine learning algorithms on subsequent seasons.</li>
+                        <li><i class="ph-bold ph-lock-key"></i> End-to-end encrypted packet transmission directly from the ESP32.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="panel" id="panel-5">
+                <div class="panel-content pk-5">
+                    <div class="panel-number">Stage 05</div>
+                    <h2 class="panel-title">Mobile Intelligence.</h2>
+                    <p class="panel-desc">Flutter-built applications push crucial parameters right into the palm of the farmer, making the invisible, visible.</p>
+                    <ul class="detail-list">
+                        <li><i class="ph-bold ph-bell-ringing"></i> High-priority Push Notifications bypass "Do Not Disturb" modes for critical low-oxygen events.</li>
+                        <li><i class="ph-bold ph-device-mobile"></i> Clean telemetry charts render historically on any iOS or Android device.</li>
+                        <li><i class="ph-bold ph-hand-pointing"></i> Farmers can tap a single button to manually override motors from miles away.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="panel" id="panel-6">
+                <div class="panel-content pk-6">
+                    <div class="panel-number" style="color: var(--accent-alert)">Stage 06</div>
+                    <h2 class="panel-title">Lifesaving Autonomy.</h2>
+                    <p class="panel-desc">If notifications are missed, the system steps in. Relying completely on programmed heuristics to trigger safety relays.</p>
+                    <ul class="detail-list">
+                        <li><i class="ph-bold ph-engine"></i> Subsurface aerators auto-engage precisely when thresholds breach minimum safety levels.</li>
+                        <li><i class="ph-bold ph-drop"></i> Water motors cycle dirty water out if high turbidity & pH spikes sync.</li>
+                        <li><i class="ph-bold ph-bowl-food"></i> Dispense exact biomass-calculated food pellets to prevent deadly over-feeding buildup.</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script src="workflow.js"></script>
+</body>
+</html>

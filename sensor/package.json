@@ -1,0 +1,12 @@
+{
+  "name": "smart-aquaculture-sensor",
+  "version": "1.0.0",
+  "description": "Sensor Simulator for Smart AquaCulture",
+  "main": "sensor-simulator.js",
+  "scripts": {
+    "start": "node sensor-simulator.js"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}

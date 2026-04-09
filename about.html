@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart AquaCulture</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.35/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .impact-hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .impact-headline {
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 800;
+            line-height: 1.1;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .market-section {
+            padding: 5rem 0 10rem 0;
+            position: relative;
+        }
+
+        .stat-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 10rem;
+            background: var(--bg-panel);
+            padding: 5rem;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0, 31, 63, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-number {
+            font-size: clamp(6rem, 15vw, 10rem);
+            font-weight: 800;
+            line-height: 0.9;
+            letter-spacing: -0.05em;
+            margin-bottom: 2rem;
+            color: var(--accent-primary);
+        }
+
+        .stat-label {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            color: var(--accent-dark);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+
+        .pitch-block {
+            max-width: 900px;
+            margin: 0 auto 10rem auto;
+            font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+            color: var(--text-secondary);
+            font-weight: 500;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+            text-align: center;
+        }
+
+        .pitch-highlight {
+            color: var(--accent-dark);
+            transition: color 0.5s ease;
+            font-weight: 700;
+        }
+
+        .footer-cta {
+            text-align: center;
+            padding: 8rem 0;
+            background: var(--bg-panel);
+            border-top: 1px solid var(--border-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="ph-fill ph-waves" style="color: var(--accent-primary)"></i> Smart AquaCulture
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Telemetry</a></li>
+                <li><a href="workflow.html">Architecture</a></li>
+                <li><a href="about.html" class="active">Impact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section class="impact-hero">
+            <div class="container">
+                <h1 class="impact-headline gsap-fade-up">Precision farming.<br><span class="text-gradient grad-cyan-blue">Zero guesswork.</span></h1>
+            </div>
+        </section>
+
+        <section class="container market-section">
+            
+            <div class="pitch-block pitch-trigger">
+                In traditional aquaculture, fish farmers rely on intuition rather than data, <span class="pitch-highlight">blindly pumping water</span> without insight into highly volatile pH or DO levels. It leads to incredible electricity waste and massive, preventable fish mortality.
+            </div>
+
+            <div class="stat-block trigger-stat-1">
+                <div class="stat-number">$<span class="count-up" data-val="24">0</span>B</div>
+                <div class="stat-label">Projected India Market by 2028.</div>
+                <ul class="detail-list" style="margin-left: 1rem;">
+                    <li><i class="ph-bold ph-check"></i> India represents a massive chunk of developing aquaculture markets.</li>
+                    <li><i class="ph-bold ph-check"></i> Precision farming tech penetration in India currently sits below 2%.</li>
+                    <li><i class="ph-bold ph-check"></i> Unprecedented opportunity for affordable, localized IoT disruption.</li>
+                </ul>
+            </div>
+
+            <div class="stat-block trigger-stat-2">
+                <div class="stat-number text-gradient grad-navy-blue">$<span class="count-up" data-val="300">0</span>B</div>
+                <div class="stat-label">Global Valuation expected by 2030.</div>
+                <ul class="detail-list" style="margin-left: 1rem;">
+                    <li><i class="ph-bold ph-check"></i> As human population scales, sustainable fish protein demand skyrockets exponentially.</li>
+                    <li><i class="ph-bold ph-check"></i> Scaling demands automated predictability over manual lab-testing.</li>
+                    <li><i class="ph-bold ph-check"></i> Smart Aquaculture positions itself precisely at the intersection of IoT and sustainable food mechanics.</li>
+                </ul>
+            </div>
+
+            <div class="stat-block">
+                <div class="stat-label" style="font-size: 3rem;">The Ultimate Goal</div>
+                <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 800px; margin-bottom: 2rem;">
+                    Our business pitch is simple. We remove the uncertainty of biology via strict hardware mathematics and software telemetry.
+                </p>
+                <div class="grid-2" style="width: 100%;">
+                    <div>
+                        <strong style="font-size: 1.5rem; color: var(--accent-dark); display:block; margin-bottom: 1rem;">Why it works:</strong>
+                        <ul class="detail-list">
+                            <li><i class="ph-fill ph-arrow-right"></i> Eliminates false-positives via hardware calibration.</li>
+                            <li><i class="ph-fill ph-arrow-right"></i> Cloud autonomy guarantees intervention even if the user is asleep.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <strong style="font-size: 1.5rem; color: var(--accent-dark); display:block; margin-bottom: 1rem;">The financial upside:</strong>
+                        <ul class="detail-list">
+                            <li><i class="ph-fill ph-arrow-right"></i> Saves ~40% electricity currently wasted running unneeded motors.</li>
+                            <li><i class="ph-fill ph-arrow-right"></i> Protects entire yields from sudden undetected toxicity spikes.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="footer-cta">
+            <div class="container">
+                <h2 style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent-dark);">The future is intelligent.</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">Smart AquaCulture Team &copy; 2026. Made with precision.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Intro fade
+            gsap.from('.gsap-fade-up', {
+                opacity: 0,
+                y: 60,
+                duration: 1.5,
+                ease: 'power3.out'
+            });
+
+            // Pitch Text Reveal
+            gsap.fromTo('.pitch-trigger', 
+                { opacity: 0.3 }, 
+                {
+                    opacity: 1,
+                    scrollTrigger: {
+                        trigger: '.pitch-trigger',
+                        start: 'top 80%',
+                        end: 'bottom 50%',
+                        scrub: true
+                    }
+                }
+            );
+
+            // Counter Animation
+            const counters = document.querySelectorAll('.count-up');
+            counters.forEach(counter => {
+                let endValue = counter.getAttribute('data-val');
+                let parentBlock = counter.closest('.stat-block');
+
+                ScrollTrigger.create({
+                    trigger: parentBlock,
+                    start: 'top 70%',
+                    onEnter: () => {
+                        gsap.to(counter, {
+                            innerText: endValue,
+                            duration: 2.5,
+                            snap: { innerText: 1 },
+                            ease: 'power3.out'
+                        });
+                    },
+                    once: true
+                });
+            });
+        });
+    </script>
+</body>
+</html>
